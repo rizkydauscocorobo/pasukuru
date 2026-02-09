@@ -1,0 +1,10 @@
+export enum OrderStatusEnum {
+  PENDING = 1,
+  CONFIRMED = 2,
+  PAID = 3,
+  SHIPPED = 4,
+  COMPLETED = 5,
+  INSTALLMENT_OPEN = 6,
+  INSTALLMENT_SETTLED = 7,
+  PAYMENT_FAILED = 8,
+}

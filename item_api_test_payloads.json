@@ -1,0 +1,506 @@
+{
+  "item_payloads": {
+    "create_simple_item": {
+      "name": "Premium Wireless Headphones",
+      "sort_no": 1,
+      "cart_button_type_id": 1,
+      "is_quantity_displayed": true,
+      "is_stock_management": true,
+      "is_stopped": false,
+      "is_hidden": false,
+      "is_variation": false,
+      "is_subscription": false,
+      "service_id": "LEGACY_001",
+      "stripe_product_id": "prod_1234567890",
+      "description_original": "High-quality wireless headphones with noise cancellation",
+      "delivery": "2-3 business days",
+      "remarks": "Thank you for your purchase!",
+      "product_delivery_time": "Items are shipped within 24 hours",
+      "payment_method_and_timing": "Payment is processed immediately upon order confirmation",
+      "about_returns_exchanges_cancellations": "30-day return policy with free return shipping",
+      "return_date": "30 days from delivery",
+      "return_shipping": "Free return shipping",
+      "product_information_etc": "Comes with 1-year warranty",
+      "company": "TechCorp Inc.",
+      "division": "Tokyo, Japan",
+      "tel": "+81-3-1234-5678",
+      "manager_name": "Yamada Taro",
+      "member_period_type_id": 1,
+      "profit_level_count": 2,
+      "shipping_method_id": 1,
+      "contact_email": "support@techcorp.com",
+      "summary": "Premium wireless headphones featuring active noise cancellation, 30-hour battery life, and premium sound quality. Perfect for music lovers and professionals.",
+      "short_summary": "Premium wireless headphones with noise cancellation"
+    },
+
+    "create_item_with_variations": {
+      "name": "Smartphone Case Collection",
+      "sort_no": 2,
+      "cart_button_type_id": 1,
+      "is_quantity_displayed": true,
+      "is_stock_management": true,
+      "is_stopped": false,
+      "is_hidden": false,
+      "is_variation": true,
+      "is_subscription": false,
+      "stripe_product_id": "prod_smartphone_case",
+      "description_original": "Protective cases for various smartphone models",
+      "delivery": "1-2 business days",
+      "remarks": "Choose your phone model and color",
+      "summary": "High-quality protective cases for smartphones with various colors and materials",
+      "short_summary": "Smartphone protective cases",
+      "variations": [
+        {
+          "name": "iPhone 14 Pro - Black",
+          "stripe_price_id": "price_iphone14_black",
+          "price": 2500,
+          "initial_price": 2000,
+          "cost": 1500,
+          "short_summary": "Black case for iPhone 14 Pro",
+          "member_period_type_id": 1,
+          "total_profit": 1000,
+          "purchase_price": 1800,
+          "purchase_agent_id": 1,
+          "images": [
+            {
+              "file_id": 101
+            },
+            {
+              "file_id": 102
+            }
+          ],
+          "profits": [
+            {
+              "profit_target_level": 0,
+              "profit_rate": 10,
+              "profit_fixed": null
+            },
+            {
+              "profit_target_level": 1,
+              "profit_rate": 15,
+              "profit_fixed": null
+            }
+          ],
+          "attributeValueIds": [1, 5]
+        },
+        {
+          "name": "iPhone 14 Pro - White",
+          "stripe_price_id": "price_iphone14_white",
+          "price": 2500,
+          "initial_price": 2000,
+          "cost": 1500,
+          "short_summary": "White case for iPhone 14 Pro",
+          "member_period_type_id": 1,
+          "total_profit": 1000,
+          "purchase_price": 1800,
+          "purchase_agent_id": 1,
+          "images": [
+            {
+              "file_id": 103
+            },
+            {
+              "file_id": 104
+            }
+          ],
+          "profits": [
+            {
+              "profit_target_level": 0,
+              "profit_rate": 10,
+              "profit_fixed": null
+            },
+            {
+              "profit_target_level": 1,
+              "profit_rate": 15,
+              "profit_fixed": null
+            }
+          ],
+          "attributeValueIds": [2, 5]
+        },
+        {
+          "name": "Samsung Galaxy S23 - Black",
+          "stripe_price_id": "price_galaxy23_black",
+          "price": 2300,
+          "initial_price": 1800,
+          "cost": 1400,
+          "short_summary": "Black case for Samsung Galaxy S23",
+          "member_period_type_id": 1,
+          "total_profit": 900,
+          "purchase_price": 1600,
+          "purchase_agent_id": 1,
+          "images": [
+            {
+              "file_id": 105
+            }
+          ],
+          "profits": [
+            {
+              "profit_target_level": 0,
+              "profit_rate": 12,
+              "profit_fixed": null
+            }
+          ],
+          "attributeValueIds": [1, 6]
+        }
+      ],
+      "attributes": [
+        {
+          "name": "Color",
+          "values": [
+            {
+              "value": "Black",
+              "description": "Classic black color",
+              "sort_no": 1,
+              "is_display": true,
+              "additional_price": 0,
+              "image_file_id": 201
+            },
+            {
+              "value": "White",
+              "description": "Clean white color",
+              "sort_no": 2,
+              "is_display": true,
+              "additional_price": 0,
+              "image_file_id": 202
+            },
+            {
+              "value": "Blue",
+              "description": "Ocean blue color",
+              "sort_no": 3,
+              "is_display": true,
+              "additional_price": 200,
+              "image_file_id": 203
+            }
+          ]
+        },
+        {
+          "name": "Phone Model",
+          "values": [
+            {
+              "value": "iPhone 14 Pro",
+              "description": "Apple iPhone 14 Pro",
+              "sort_no": 1,
+              "is_display": true,
+              "additional_price": 0
+            },
+            {
+              "value": "Samsung Galaxy S23",
+              "description": "Samsung Galaxy S23",
+              "sort_no": 2,
+              "is_display": true,
+              "additional_price": 0
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "categoryId": 1
+        },
+        {
+          "categoryId": 3
+        }
+      ],
+      "labels": [
+        {
+          "itemLabelId": 1
+        },
+        {
+          "itemLabelId": 2
+        }
+      ],
+      "userVoices": [
+        {
+          "title": "Great Quality!",
+          "message": "Excellent case, fits perfectly and looks great!"
+        },
+        {
+          "title": "Fast Delivery",
+          "message": "Received within 2 days, very satisfied with the service."
+        }
+      ]
+    },
+
+    "create_subscription_item": {
+      "name": "Monthly Coffee Subscription",
+      "sort_no": 3,
+      "cart_button_type_id": 2,
+      "is_quantity_displayed": true,
+      "is_stock_management": false,
+      "is_stopped": false,
+      "is_hidden": false,
+      "is_variation": false,
+      "is_subscription": true,
+      "stripe_product_id": "prod_coffee_subscription",
+      "description_original": "Monthly delivery of premium coffee beans",
+      "delivery": "Monthly delivery on the 15th",
+      "remarks": "Subscription automatically renews monthly",
+      "product_delivery_time": "Delivered monthly on the 15th of each month",
+      "payment_method_and_timing": "Charged monthly on the 1st",
+      "about_returns_exchanges_cancellations": "Cancel anytime with 7 days notice",
+      "return_date": "7 days notice for cancellation",
+      "return_shipping": "Free return shipping for damaged items",
+      "company": "Coffee Masters Ltd.",
+      "division": "Kyoto, Japan",
+      "tel": "+81-75-1234-5678",
+      "manager_name": "Tanaka Hanako",
+      "member_period_type_id": 2,
+      "profit_level_count": 1,
+      "shipping_method_id": 2,
+      "contact_email": "support@coffeemasters.com",
+      "summary": "Premium coffee subscription service delivering freshly roasted beans from around the world. Choose your preferred roast level and delivery frequency.",
+      "short_summary": "Monthly premium coffee subscription",
+      "variations": [
+        {
+          "name": "Light Roast - Monthly",
+          "stripe_price_id": "price_light_monthly",
+          "price": 3500,
+          "initial_price": 0,
+          "cost": 2000,
+          "short_summary": "Light roast coffee monthly delivery",
+          "member_period_type_id": 2,
+          "total_profit": 1500,
+          "purchase_price": 2500,
+          "purchase_agent_id": 2,
+          "profits": [
+            {
+              "profit_target_level": 0,
+              "profit_rate": 20,
+              "profit_fixed": null
+            }
+          ]
+        },
+        {
+          "name": "Dark Roast - Monthly",
+          "stripe_price_id": "price_dark_monthly",
+          "price": 3500,
+          "initial_price": 0,
+          "cost": 2000,
+          "short_summary": "Dark roast coffee monthly delivery",
+          "member_period_type_id": 2,
+          "total_profit": 1500,
+          "purchase_price": 2500,
+          "purchase_agent_id": 2,
+          "profits": [
+            {
+              "profit_target_level": 0,
+              "profit_rate": 20,
+              "profit_fixed": null
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "categoryId": 2
+        }
+      ],
+      "labels": [
+        {
+          "itemLabelId": 3
+        }
+      ]
+    },
+
+    "update_item_payload": {
+      "name": "Updated Premium Wireless Headphones Pro",
+      "sort_no": 1,
+      "cart_button_type_id": 1,
+      "is_quantity_displayed": true,
+      "is_stock_management": true,
+      "is_stopped": false,
+      "is_hidden": false,
+      "is_variation": true,
+      "is_subscription": false,
+      "service_id": "LEGACY_001_UPDATED",
+      "stripe_product_id": "prod_1234567890_updated",
+      "description_original": "Updated high-quality wireless headphones with advanced noise cancellation",
+      "delivery": "1-2 business days",
+      "remarks": "Updated: Thank you for your purchase!",
+      "product_delivery_time": "Items are shipped within 12 hours",
+      "payment_method_and_timing": "Payment is processed immediately upon order confirmation",
+      "about_returns_exchanges_cancellations": "45-day return policy with free return shipping",
+      "return_date": "45 days from delivery",
+      "return_shipping": "Free return shipping",
+      "product_information_etc": "Comes with 2-year warranty",
+      "company": "TechCorp Inc. Updated",
+      "division": "Tokyo, Japan",
+      "tel": "+81-3-1234-5678",
+      "manager_name": "Yamada Taro",
+      "member_period_type_id": 1,
+      "profit_level_count": 3,
+      "shipping_method_id": 1,
+      "contact_email": "support@techcorp.com",
+      "summary": "Updated premium wireless headphones featuring advanced active noise cancellation, 40-hour battery life, and premium sound quality with AI enhancement.",
+      "short_summary": "Updated premium wireless headphones with advanced features",
+      "variations": [
+        {
+          "name": "Pro Model - Black",
+          "stripe_price_id": "price_pro_black",
+          "price": 45000,
+          "initial_price": 40000,
+          "cost": 30000,
+          "short_summary": "Pro model in black",
+          "member_period_type_id": 1,
+          "total_profit": 15000,
+          "purchase_price": 35000,
+          "purchase_agent_id": 1,
+          "images": [
+            {
+              "file_id": 301
+            },
+            {
+              "file_id": 302
+            }
+          ],
+          "profits": [
+            {
+              "profit_target_level": 0,
+              "profit_rate": 15,
+              "profit_fixed": null
+            },
+            {
+              "profit_target_level": 1,
+              "profit_rate": 20,
+              "profit_fixed": null
+            },
+            {
+              "profit_target_level": 2,
+              "profit_rate": 25,
+              "profit_fixed": null
+            }
+          ],
+          "attributeValueIds": [1, 7]
+        }
+      ],
+      "attributes": [
+        {
+          "name": "Model Type",
+          "values": [
+            {
+              "value": "Standard",
+              "description": "Standard model",
+              "sort_no": 1,
+              "is_display": true,
+              "additional_price": 0
+            },
+            {
+              "value": "Pro",
+              "description": "Professional model",
+              "sort_no": 2,
+              "is_display": true,
+              "additional_price": 10000
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "categoryId": 1
+        },
+        {
+          "categoryId": 4
+        }
+      ],
+      "labels": [
+        {
+          "itemLabelId": 1
+        },
+        {
+          "itemLabelId": 4
+        }
+      ],
+      "userVoices": [
+        {
+          "title": "Amazing Quality!",
+          "message": "The updated version is even better than before!"
+        },
+        {
+          "title": "Excellent Service",
+          "message": "Customer service was very helpful with the update process."
+        },
+        {
+          "title": "Worth the Upgrade",
+          "message": "The new features make it worth the upgrade."
+        }
+      ]
+    },
+
+    "bulk_operations": {
+      "bulk_delete": {
+        "itemIds": [1, 2, 3, 4, 5]
+      },
+      "bulk_status_update": {
+        "itemIds": [6, 7, 8, 9, 10],
+        "isEnabled": false
+      },
+      "sort_order_update": {
+        "itemIds": [3, 1, 5, 2, 4]
+      }
+    },
+
+    "api_endpoints": {
+      "create_item": {
+        "method": "POST",
+        "url": "/api/v1/items",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      },
+      "create_simple_item": {
+        "method": "POST",
+        "url": "/api/v1/items/simple",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      },
+      "update_item": {
+        "method": "PUT",
+        "url": "/api/v1/items/{id}",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      },
+      "get_item": {
+        "method": "GET",
+        "url": "/api/v1/items/{id}",
+        "headers": {
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      },
+      "list_items": {
+        "method": "GET",
+        "url": "/api/v1/items?page=1&limit=10&searchFieldName=name&searchQuery=headphones&orderByField=createdAt&orderByDirection=DESC",
+        "headers": {
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      },
+      "bulk_delete": {
+        "method": "POST",
+        "url": "/api/v1/items/bulk-delete",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      },
+      "bulk_status_update": {
+        "method": "PUT",
+        "url": "/api/v1/items/bulk-status",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      },
+      "update_sort_order": {
+        "method": "PUT",
+        "url": "/api/v1/items/sort-order",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_JWT_TOKEN"
+        }
+      }
+    }
+  }
+}

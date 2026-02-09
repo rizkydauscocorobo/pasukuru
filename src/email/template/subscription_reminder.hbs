@@ -1,0 +1,175 @@
+<html lang='ja'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>サブスクリプション支払い期限のお知らせ</title>
+  </head>
+  <body
+    style="font-family: Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; color: #222; background: #f8f8f8; padding: 24px;"
+  >
+    <table
+      width='100%'
+      cellpadding='0'
+      cellspacing='0'
+      style='max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px; overflow: hidden;'
+    >
+      <tr>
+        <td style='padding: 24px;'>
+          <h2
+            style='margin-top: 0; margin-bottom: 12px; color: #d32f2f;'
+          >サブスクリプション支払い期限のお知らせ</h2>
+
+          <div
+            style='margin-bottom: 16px; padding: 16px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;'
+          >
+            <p style='margin: 0 0 8px 0; line-height: 1.6; font-weight: bold;'>
+              重要：サブスクリプションの支払い期限が明日に迫っています
+            </p>
+            <p style='margin: 0; line-height: 1.6;'>
+              継続的なサービス提供のため、ご登録のカードに十分な残高があることをご確認ください。
+            </p>
+          </div>
+
+          <p style='margin: 0 0 16px 0; line-height: 1.6;'>
+            いつもご利用いただき、ありがとうございます。<br />
+            サブスクリプションの次回お支払いが<span
+              style='font-weight: bold; color: #d32f2f;'
+            >明日</span>に予定されています。
+          </p>
+
+          <div
+            style='margin-bottom: 16px; padding: 12px; background: #f4f6fb; border-radius: 4px;'
+          >
+            <p style='margin: 0; line-height: 1.6;'>
+              <strong>ご利用者</strong>:
+              {{#if order.orderUserName}}
+                {{order.orderUserName}}
+              {{else if order.user.name}}
+                {{order.user.name}}
+              {{else}}
+                不明
+              {{/if}}
+              {{#if order.orderUserEmail}}
+                （{{order.orderUserEmail}}）
+              {{else if order.user.email}}
+                （{{order.user.email}}）
+              {{/if}}
+            </p>
+            {{#if order.orderUserCompanyName}}
+              <p style='margin: 6px 0 0 0; line-height: 1.6;'>
+                <strong>会社名</strong>:
+                {{order.orderUserCompanyName}}
+              </p>
+            {{else if order.user.companyName}}
+              <p style='margin: 6px 0 0 0; line-height: 1.6;'>
+                <strong>会社名</strong>:
+                {{order.user.companyName}}
+              </p>
+            {{/if}}
+            {{#if order.nextPaymentDue}}
+              <p style='margin: 6px 0 0 0; line-height: 1.6;'>
+                <strong>支払い期限日</strong>:
+                {{formatDate order.nextPaymentDue}}
+              </p>
+            {{/if}}
+          </div>
+
+          <table
+            width='100%'
+            cellpadding='0'
+            cellspacing='0'
+            style='border-collapse: collapse; margin-bottom: 16px; font-size: 14px;'
+          >
+            <tr style='background: #f0f2f7;'>
+              <th
+                align='left'
+                style='padding: 10px; border: 1px solid #e0e3eb;'
+              >商品</th>
+              <th
+                align='right'
+                style='padding: 10px; border: 1px solid #e0e3eb; white-space: nowrap;'
+              >数量</th>
+              <th
+                align='right'
+                style='padding: 10px; border: 1px solid #e0e3eb; white-space: nowrap;'
+              >単価</th>
+              <th
+                align='right'
+                style='padding: 10px; border: 1px solid #e0e3eb; white-space: nowrap;'
+              >小計</th>
+            </tr>
+            {{#if order.orderSales}}
+              {{#each order.orderSales}}
+                <tr>
+                  <td
+                    style='padding: 10px; border: 1px solid #e0e3eb;'
+                  >{{name}}</td>
+                  <td
+                    align='right'
+                    style='padding: 10px; border: 1px solid #e0e3eb;'
+                  >{{quantity}}</td>
+                  <td
+                    align='right'
+                    style='padding: 10px; border: 1px solid #e0e3eb;'
+                  >{{formatYen price}}</td>
+                  <td
+                    align='right'
+                    style='padding: 10px; border: 1px solid #e0e3eb;'
+                  >{{formatYen (subtotal price quantity)}}</td>
+                </tr>
+              {{/each}}
+            {{else}}
+              <tr>
+                <td
+                  colspan='4'
+                  style='padding: 12px; border: 1px solid #e0e3eb; text-align: center; color: #666;'
+                >
+                  注文明細の取得に失敗しました。
+                </td>
+              </tr>
+            {{/if}}
+          </table>
+
+          <div
+            style='text-align: right; margin-bottom: 16px; padding: 12px; background: #fff3cd; border-radius: 4px;'
+          >
+            <span style='font-weight: bold;'>次回お支払い金額: </span>
+            <span style='font-size: 18px; font-weight: bold; color: #d32f2f;'>
+              {{#if order.paymentPrice}}
+                {{formatYen order.paymentPrice}}
+              {{else if order.orderPayments.[0].amount}}
+                {{formatYen order.orderPayments.[0].amount}}
+              {{else}}
+                不明
+              {{/if}}
+            </span>
+          </div>
+
+          <div
+            style='margin-bottom: 16px; padding: 16px; background: #e3f2fd; border-radius: 4px; border-left: 4px solid #2196f3;'
+          >
+            <p style='margin: 0 0 8px 0; line-height: 1.6; font-weight: bold;'>
+              ⚠️ お支払いについて
+            </p>
+            <p style='margin: 0 0 8px 0; line-height: 1.6;'>
+              お支払いは、ご登録いただいているカードから自動的に引き落としされます。<br
+              />
+              <strong
+              >支払いを成功させるため、カードに十分な残高があることをご確認ください。</strong>
+            </p>
+            <p
+              style='margin: 0; line-height: 1.6; font-size: 13px; color: #555;'
+            >
+              ※
+              セキュリティのため、当社ではカード情報を保存しておりません。カード情報の確認や変更が必要な場合は、カード発行会社にお問い合わせください。
+            </p>
+          </div>
+
+          <p style='margin: 12px 0 0 0; line-height: 1.6; color: #555;'>
+            本メールはシステムから自動送信されています。内容に心当たりがない場合は、このメールを破棄してください。
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

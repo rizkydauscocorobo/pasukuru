@@ -1,0 +1,51 @@
+<html lang='ja'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>獲得報酬のお知らせ</title>
+  </head>
+  <body>
+    <p>
+      {{agentName}}<br />
+      {{managerName}}
+      様
+    </p>
+
+    <p>
+      いつも販売促進にご協力賜り誠にありがとうございます。<br />
+      {{month}}月分の獲得報酬をお知らせいたします。
+    </p>
+
+    <p>
+      ▶獲得報酬額<br />
+      {{profitFormatted}}円<br />
+      ▶入金予定日<br />
+      {{transferDateStr}}
+    </p>
+
+    <p>
+      詳しくは、本メールに添付されております<br />
+      振込明細書をご確認ください。<br />
+      ※本メールで入金予定日のお知らせとなります。
+    </p>
+
+    <p>
+      予定日を過ぎても口座に入金されない場合は、登録されている口座情報に誤りはないかご確認ください。
+    </p>
+
+    <hr />
+
+    <p>
+      ▼「お知らせ通知」の設定変更について<br />
+      下記サイトにログインの上、設定を変更してください。
+    </p>
+
+    <hr />
+
+    <p>
+      ※このアドレスはサイト名の送信専用アドレスです。<br />
+      本件に関するお問い合わせ先<br />
+      {{adminEmail}}
+    </p>
+  </body>
+</html>

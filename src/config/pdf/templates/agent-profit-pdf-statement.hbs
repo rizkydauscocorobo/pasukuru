@@ -1,0 +1,214 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Agent Profit Statement</title>
+    <style>
+      @font-face {
+        font-family: migmix;
+        font-style: normal;
+        font-weight: normal;
+        src: 'fonts/migmix-2p-regular.ttf' format('truetype');
+      }
+
+      @font-face {
+        font-family: migmix;
+        font-style: bold;
+        font-weight: bold;
+        src: 'fonts/migmix-2p-bold.ttf' format('truetype');
+      }
+      body {
+        font-family: migmix;
+        line-height: 1.5;
+      }
+
+      p {
+        margin: 0px 0 0px 0;
+        padding: 0px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #333333;
+      }
+
+      table {
+        border: 1px solid #333333;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 6px;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      th,
+      td {
+        padding: 5px;
+        font-size: 12px;
+        border-bottom: 1px solid #333333;
+        color: #333333;
+      }
+
+      th {
+        width: 15%;
+        text-align: left;
+      }
+
+      td {
+        width: 35%;
+      }
+
+      .font_bold {
+        font-weight: bold;
+      }
+
+      .float_left {
+        float: left;
+      }
+
+      .float_right {
+        float: right;
+      }
+
+      .clear_both {
+        clear: both;
+      }
+
+      .pdf_title {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+      }
+
+      table {
+        border: none;
+      }
+
+      table td,
+      table th {
+        border: 1px solid lightgray;
+        padding: 10px 5px;
+        line-height: 1.5;
+      }
+
+      table th {
+        background-color: #d7e0fc;
+      }
+
+      .table-short td,
+      .table-short th {
+        padding: 3px 5px;
+        word-break: break-all;
+        word-wrap: break-word;
+        line-height: 1.5;
+      }
+    </style>
+
+  </head>
+  <body>
+    <div class='section'>
+      <div class='float'>
+        <div class='pdf_title'>
+          <p
+            class='text_center font_bold'
+            style='font-size:25px;margin:60px 0 60px 0'
+          >
+            振込明細書</p>
+        </div>
+        <div style='clear:both'></div>
+        <div style='margin-top: 40px'>
+          <div class='float_left'>
+            {{agent.name}}<br />
+            {{agent.managerName}}
+          </div>
+          <div class='float_right'>
+            <p style='margin-bottom: 10px'>{{currentDate}}</p>
+            <p>{{agent.admin.company}}</p>
+            <p>{{agent.admin.address}}</p>
+            <p>{{agent.admin.tel}}</p>
+          </div>
+        </div>
+      </div>
+      <div style='clear:both'></div>
+      <p style='margin-top:30px;margin-bottom:5px'>
+        平素は弊社サービスをご利用いただきまして、誠にありがとうございます。
+      </p>
+      <p
+        style='margin-bottom:5px'
+      >早速ではございますが、以下の通りお振込金額をお知らせいたします。</p>
+      <p>ご査収の程、よろしくお願い申し上げます。</p>
+    </div>
+    <div class='section'>
+      <table style='margin-top: 20px'>
+        <tr>
+          <th style='width: 40%;text-align:center'>振込日</th>
+          <td style='width: 60%'>{{formattedTransferDate}}</td>
+        </tr>
+        <tr>
+          <th style='width: 40%;text-align:center'>振込先口座</th>
+          <td style='width: 60%'>
+            {{agent.bankName}}
+            {{agent.bankBranchName}}
+            {{agent.bankType}}
+            {{agent.bankNumber}}
+            {{agent.bankUserName}}
+          </td>
+        </tr>
+      </table>
+      <table style='margin-top: 10px'>
+        <tr>
+          <th style='width: 40%;text-align:center'>振込金額</th>
+          <td
+            style='width: 60%;text-align:right;font-size:120%;font-weight:bold'
+          >
+            ¥{{sumProfit}}
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div class='section'>
+      <table class='table-short' style='table-layout: fixed;margin-top: 20px;'>
+        <tr>
+          <th style='width: 14%;text-align:center'>売上日時</th>
+          <th style='width: 26%;text-align:center'>商材名</th>
+          <th style='width: 10%;text-align:center'>お客様名</th>
+          <th style='width: 10%;text-align:center'>決済方法</th>
+          <th style='width: 12%;text-align:center'>報酬タイプ</th>
+          <th style='width: 10%;text-align:center'>報酬金額</th>
+          <th style='width: 8%;text-align:center'>個数</th>
+          <th style='width: 10%;text-align:center'>小計</th>
+        </tr>
+        {{#each orderProfits}}
+          <tr>
+            <td style='width: 14%;'>{{createdAtFormatted}}</td>
+            <td style='width: 26%;'>
+              {{itemVariation.item.name}}
+              {{#if itemVariation.name}}
+                /
+                {{itemVariation.name}}
+              {{/if}}
+            </td>
+            <td style='width: 10%;'>{{order.user.name}}</td>
+            <td style='width: 10%;'>{{paymentMethodTypeLabel}}</td>
+            <td style='width: 12%;'>{{profitTargetLevel}}</td>
+            <td style='width: 10%;text-align:right'>¥{{profit}}</td>
+            <td style='width: 8%;text-align:right'>{{quantity}}</td>
+            <td style='width: 10%;text-align:right'>¥{{totalProfit}}</td>
+          </tr>
+        {{/each}}
+
+        <!-- All 15 rows above are now dummy data -->
+        <tr>
+          <td
+            style='text-align:right;background-color:lightgray;font-weight:bold'
+            colspan='6'
+          >合計</td>
+          <td colspan='2' style='text-align:right;font-weight:bold'>
+            ¥{{sumProfit}}
+          </td>
+        </tr>
+      </table>
+    </div>
+
+  </body>
+</html>

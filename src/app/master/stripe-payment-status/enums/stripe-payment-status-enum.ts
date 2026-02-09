@@ -1,0 +1,8 @@
+export enum StripePaymentStatusEnum {
+  REQUIRES_PAYMENT_METHOD = 1,
+  REQUIRES_CONFIRMATION = 2,
+  REQUIRES_ACTION = 3,
+  PROCESSING = 4,
+  SUCCEEDED = 5,
+  CANCELED = 6,
+}

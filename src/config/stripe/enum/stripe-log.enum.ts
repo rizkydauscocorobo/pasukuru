@@ -1,0 +1,6 @@
+export enum StripeLogEnum {
+  SESSION_CREATED = 1,
+  SESSION_RECEIVED = 2,
+  RESULT_RECEIVED = 3,
+  WEBHOOK_RECEIVED = 4,
+}
